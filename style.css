@@ -1,0 +1,138 @@
+body{
+margin:0;
+font-family:Arial;
+background:black;
+color:white;
+text-align:center;
+}
+
+/* WEBSITE BLUR */
+#website{
+filter:blur(12px);
+pointer-events:none;
+transition:0.6s;
+}
+
+.unlocked{
+filter:blur(0);
+pointer-events:auto;
+}
+/* ===============================
+   COMPUTER SCIENCE DOODLES BG
+================================*/
+
+.cs-doodles{
+position:fixed;
+bottom:-100%;
+left:0;
+width:100%;
+height:200%;
+
+pointer-events:none;
+z-index:-1;
+opacity:0.5;
+
+
+/* ===============================
+ GOOGLE LIGHT BORDER EFFECT
+================================*/
+
+.glass{
+position:relative;
+overflow:hidden;
+}
+
+/* rotating border */
+.glass::before{
+content:"";
+position:absolute;
+inset:-2px;
+border-radius:22px;
+
+background:conic-gradient(
+#4285F4,
+#34A853,
+#FBBC05,
+#EA4335,
+#4285F4
+);
+
+animation:borderRotate 4s linear infinite;
+opacity:0;
+transition:.4s;
+z-index:0;
+}
+
+/* inner glass layer */
+.glass::after{
+content:"";
+position:absolute;
+inset:2px;
+border-radius:20px;
+background:rgba(20,20,20,0.85);
+z-index:1;
+}
+
+/* activate on hover */
+.glass:hover::before{
+opacity:1;
+}
+
+/* keep text above */
+.glass span{
+position:relative;
+z-index:2;
+}
+
+/* rotation animation */
+@keyframes borderRotate{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+/* OVERLAY */
+#introOverlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.intro-box{
+background:#111;
+padding:40px;
+border-radius:12px;
+border:1px solid #444;
+}
+
+/* INPUT */
+input{
+padding:12px;
+background:black;
+color:white;
+border:1px solid white;
+}
+
+/* BUTTON */
+button{
+padding:12px 20px;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* UPLOAD */
+.upload-box{
+margin-top:40px;
+border:2px dashed white;
+padding:30px;
+width:400px;
+margin-left:auto;
+margin-right:auto;
+}
+}
